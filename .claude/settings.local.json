@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Read(//c/Users/sapph/.claude/plugins/**)",
+      "Read(//c/Users/sapph/.claude/plugins/marketplaces/**)",
+      "Bash(cat ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/code-review/*.json)",
+      "Bash(cat ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/code-review/commands/*.md)",
+      "Bash(curl -s \"https://api.github.com/repos/obra/superpowers/contents/commands\")",
+      "Bash(curl -s \"https://api.github.com/repos/obra/superpowers/contents/skills/brainstorming\")",
+      "Bash(xargs ls *)",
+      "Bash(find ~/.claude/plugins -name \"*.json\" -exec cat {} \\\\;)",
+      "Bash(find *)",
+      "Read(//c/Users/sapph/.local/bin/**)",
+      "Bash(~/.local/bin/claude.exe --help)",
+      "Bash(~/.local/bin/claude.exe plugin *)",
+      "Bash(npm install *)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(npm --version)"
+    ]
+  }
+}

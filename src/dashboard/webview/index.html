@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src {{NONCE}}; style-src {{WEBVIEW_CSP_SOURCE}} 'unsafe-inline';">
+  <link rel="stylesheet" href="{{STYLE_URI}}">
+  <title>AI Carbon Tracker</title>
+</head>
+<body>
+
+<div class="header">
+  <h2>AI Carbon Tracker</h2>
+  <span class="mode-badge" id="modeBadge">Mode: Basique ⚠️</span>
+</div>
+
+<div class="totals">
+  <div class="total-item">
+    <span class="total-label">Session</span>
+    <span class="total-value" id="sessionTotal">0.000000g CO₂eq</span>
+  </div>
+  <div class="total-item">
+    <span class="total-label">Projet (cumulé)</span>
+    <span class="total-value" id="projectTotal">0.000000g CO₂eq</span>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Par agent</h3>
+    <div id="agentBreakdown"><p style="opacity:0.5">Aucune donnée</p></div>
+  </div>
+  <div class="card">
+    <h3>Évolution temporelle (7 jours)</h3>
+    <canvas id="timelineChart" height="150"></canvas>
+  </div>
+</div>
+
+<div class="card events-table">
+  <h3>Derniers événements</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Heure</th>
+        <th>Agent</th>
+        <th>Type</th>
+        <th>Tokens</th>
+        <th>CO₂</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="eventsBody"></tbody>
+  </table>
+</div>
+
+<button class="btn" id="setupProxyBtn" style="display:none">
+  Activer le mode avancé (proxy HTTPS)
+</button>
+
+<!-- Modal de breakdown détaillé -->
+<div class="overlay" id="overlay" onclick="closeBreakdown()"></div>
+<div class="breakdown-modal" id="breakdownModal">
+  <h3>Détail du calcul</h3>
+  <pre id="breakdownContent"></pre>
+  <p class="warning-text" id="breakdownWarning"></p>
+  <button class="btn" onclick="closeBreakdown()">Fermer</button>
+</div>
+
+<script nonce="{{NONCE}}" src="{{CHART_URI}}"></script>
+<script nonce="{{NONCE}}" src="{{MAIN_URI}}"></script>
+</body>
+</html>

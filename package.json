@@ -1,0 +1,66 @@
+{
+  "name": "ai-carbon-tracker",
+  "displayName": "AI Carbon Tracker",
+  "description": "Estime le bilan carbone des requêtes aux agents IA (Copilot, Claude Code)",
+  "version": "0.0.1",
+  "publisher": "your-publisher-id",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCarbon.openDashboard",
+        "title": "AI Carbon Tracker: Ouvrir le tableau de bord"
+      },
+      {
+        "command": "aiCarbon.setupProxy",
+        "title": "AI Carbon Tracker: Configurer le proxy avancé"
+      }
+    ],
+    "configuration": {
+      "title": "AI Carbon Tracker",
+      "properties": {
+        "aiCarbon.proxyMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Active le proxy local HTTPS pour capturer les inter-agents"
+        },
+        "aiCarbon.proxyPort": {
+          "type": "number",
+          "default": 3131,
+          "description": "Port du proxy local"
+        },
+        "aiCarbon.proxyCertPath": {
+          "type": "string",
+          "default": "",
+          "description": "Chemin vers le certificat CA généré (rempli automatiquement)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test:unit": "mocha",
+    "test": "node ./out/test/runTest.js"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "node-forge": "^1.3.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.0.0",
+    "@types/node-forge": "^1.3.10",
+    "@types/uuid": "^9.0.7",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.8",
+    "mocha": "^10.3.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  }
+}
